@@ -20,6 +20,7 @@ For measuring the kernel offloading overhead via SCIF:
 $ bin/intel-linux/release/inlining-on/threading-multi/benchmark_ham_offload_scif --ham-process-count 2 --ham-address 0 --ham-cpu-affinity 8 -c -r 1000000 &
 $ ssh mic0 env LD_LIBRARY_PATH=$MIC_LD_LIBRARY_PATH `pwd`/bin/intel-linux/release_mic/inlining-on/threading-multi/benchmark_ham_offload_scif --ham-process-count 2 --ham-address 1 --ham-cpu-affinity 0
 ``` 
+Result (times are in ns):
 ```
 HAM-Offload function call runtime: 
 name	average	median	min	max	variance	std_error	relative_std_error	conf95_error	relative_conf95_error	count
@@ -31,6 +32,7 @@ Pinned to the wrong CPU (`--ham-cpu-affinity 0` on the host):
 $ bin/intel-linux/release/inlining-on/threading-multi/benchmark_ham_offload_scif --ham-process-count 2 --ham-address 0 --ham-cpu-affinity 0 -c -r 1000000 &
 $ ssh mic0 env LD_LIBRARY_PATH=$MIC_LD_LIBRARY_PATH `pwd`/bin/intel-linux/release_mic/inlining-on/threading-multi/benchmark_ham_offload_scif --ham-process-count 2 --ham-address 1 --ham-cpu-affinity 0
 ``` 
+Result (times are in ns):
 ```
 HAM-Offload function call runtime: 
 name	average	median	min	max	variance	std_error	relative_std_error	conf95_error	relative_conf95_error	count
