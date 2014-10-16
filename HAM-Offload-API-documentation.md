@@ -1,7 +1,7 @@
 # HAM-Offload API documentation
 Everything you need for Offloading is collected in the namespace `ham::offload`.
 See also the page on
-[[implicit and explicit initialisation|HAM Offload Explicit]], 
+[[implicit and explicit initialisation|Implicit vs. Explicit Initialisation]], 
 and the
 [[compile-time configuration|Compile Time Configuration]].
 
