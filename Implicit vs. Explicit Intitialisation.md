@@ -1,4 +1,4 @@
-# Implicit and Explicit Initialisation
+# Implicit vs. Explicit Initialisation
 
 Usually, HAM-Offload is implicitly initialised and de-initialised. For the application developer, the programme starts with its `main()` as expected. What really happens is: HAM-Offload renames the `main()` provided by the application during compilation and calls its own `main()` instead that does what needs to be done, and then executes the original `main()` function. For most application, this is not a problem, but for some it might be. For instance, when you write your own library that performs offloading internally. For such chases, there is the define `HAM_EXPLICIT`. It switches the initialisation into an explicit mode, where `ham_init()` and `ham_finalise()` must be called manually in each process.
 
