@@ -3,6 +3,7 @@
 ## Building
 
 ```bash
+export CRAYPE_LINK_TYPE=dynamic
 module sw PrgEnv-cray PrgEnv-intel
 module sw gcc gcc/5.3.0
 #module load boost/1.61.0-gcc51
