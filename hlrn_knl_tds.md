@@ -1,4 +1,4 @@
-# Testin on HLRN KNL TDS
+# Testing on HLRN KNL TDS
 
 ## Building
 
