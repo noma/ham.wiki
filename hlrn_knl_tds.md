@@ -19,7 +19,7 @@ module load craype-mic-knl
 
 ```bash
 b2 toolset=cray variant=release ham_offload_mpi
-b2 toolset=cray variant=release inner_product
+b2 toolset=cray variant=release inner_product_mpi
 ```
 
 ## Running
