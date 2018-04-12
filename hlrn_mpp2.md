@@ -1,4 +1,4 @@
-# Testing on HLRN KNL TDS
+# Testing on HLRN MPP2 (Haswell)
 
 ## Building
 
