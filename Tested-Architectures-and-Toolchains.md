@@ -26,3 +26,4 @@ Travis-CI tests some compilers and versions, builds will fail if warnings with p
 - Intel MPI (4.1 Update 3 Build 20131205)
 - Open MPI 1.6.5 (multi-threaded build)
 - MPICH
+- Cray MPI
