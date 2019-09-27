@@ -44,3 +44,10 @@ CC=/opt/nec/ve/bin/ncc CXX=/opt/nec/ve/bin/nc++ cmake -DCMAKE_CXX_COMPILE_FEATUR
 make -j inner_product_vedma_ve
 make -j benchmark_vedma_ve
 ```
+# Runnnig
+
+To run the inner-product example start the host executable as follows, passing the library image for the VE process as command line argument:
+
+```terminal
+build_vh/inner_product_vedma_vh --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib build_ve/veorun_inner_product_vedma
+```
