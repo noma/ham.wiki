@@ -1,15 +1,15 @@
-# NEC SX-Aurora TSUBASA
+## Building and Running: NEC SX-Aurora TSUBASA (Vector Engine)
 
 HAM now has initial support for the NEC SX-Aurora TSUBASA platform, in the branch `devel`.
 
-### Prerequisites:
+## Prerequisites:
 
 This document was written with code state from 2019-10-30, and tested with VEOS 2.1.3 and NEC C++ Compiler version 2.3.1.
 
 **Dependencies**
 - CMake (tested with 3.12.3)
 
-### Checkout Code with NEC VE branch
+## Checkout Code with NEC VE branch
 
 ```terminal
 git clone --branch devel https://github.com/noma/ham
@@ -17,7 +17,7 @@ git clone --branch devel https://github.com/noma/ham
 
 Depending on your 
 
-### Building
+## Building
 
 Assumption: you are on a terminal inside the folder of the just cloned HAM repository.
 
@@ -43,7 +43,7 @@ make -j
 cd ..
 ```
 
-# Running
+## Running
 
 To run the inner-product example start the host executable as follows, passing the library image for the VE process as command line argument:
 
