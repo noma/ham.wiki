@@ -16,6 +16,7 @@ Check out the [README](https://github.com/noma/ham/blob/master/README.md) first.
 
 --------------------
 
-### Deprecated Pages
+## Deprecated Pages
+
 - [HLRN MPP2](system_hlrn_mpp2)
 - [HLRN TDS](system_hlrn_tds)
