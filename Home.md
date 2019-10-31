@@ -1,8 +1,10 @@
 # HAM Wiki Home
 
+Check out the [README](https://github.com/noma/ham/blob/master/README.md) first.
+
 ## Documentation
 
-Check out the [README](https://github.com/noma/ham/blob/master/README.md).
+- [Building](building)
 
 - [HAM-Offload API documentation](offload_api)
 - [Compile-Time Configuration](compile_time_config)
@@ -12,6 +14,8 @@ Check out the [README](https://github.com/noma/ham/blob/master/README.md).
 - [Benchmarking](benchmarking)
 - [Tested Environments](tested_environments)
 
-### Specific Systems
+--------------------
+
+### Deprecated Pages
 - [HLRN MPP2](system_hlrn_mpp2)
 - [HLRN TDS](system_hlrn_tds)
