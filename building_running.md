@@ -10,3 +10,13 @@ There is a separate guide for every communication backend:
 - [Generic MPI](building_running_mpi)
 - [NEC SX-Aurora TSUBASA (Vector Engine)](building_running_nec)
 - [Intel Xeon Phi (MPSS/SCIF)](building_running_scif)
+
+## General Information
+
+CMake allows to set a build type and is configured to default to `Release`, which is equivalent to calling CMake with `-DCMAKE_BUILD_TYPE=Release`.
+
+| `CMAKE_BUILD_TYPE` | result                                                  |
+|--------------------|---------------------------------------------------------|
+| `Debug`            | Debug build, `HAM_DEBUG` will be defined which enables plenty of debug output |
+| `RelWithDebInfo`   | Release build with debug symbols, `HAM_DEBUG` will not be defined, good for debugger runs without all the output. |
+| `Release`          | **Default:** Release build. Use for production. |
