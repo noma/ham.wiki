@@ -11,7 +11,7 @@ There is a separate guide for every communication backend:
 - [NEC SX-Aurora TSUBASA (Vector Engine)](building_running_nec)
 - [Intel Xeon Phi (MPSS/SCIF)](building_running_scif)
 
-See also [Compile-Time Configuration](compile_time_config),
+See also [Compile-Time Configuration](compile_time_config).
 
 ## General Information
 
