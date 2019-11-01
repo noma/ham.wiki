@@ -11,6 +11,8 @@ There is a separate guide for every communication backend:
 - [NEC SX-Aurora TSUBASA (Vector Engine)](building_running_nec)
 - [Intel Xeon Phi (MPSS/SCIF)](building_running_scif)
 
+See also [Compile-Time Configuration](compile_time_config),
+
 ## General Information
 
 CMake allows to set a build type and is configured to default to `Release`, which is equivalent to calling CMake with `-DCMAKE_BUILD_TYPE=Release`.
