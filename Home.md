@@ -4,7 +4,7 @@ Check out the [README](https://github.com/noma/ham/blob/master/README.md) first.
 
 ## Documentation
 
-- Building and Running
+- [Building and Running](building_running)
   - [Generic MPI](building_running_mpi)
   - [NEC SX-Aurora TSUBASA (Vector Engine)](building_running_nec)
   - [Intel Xeon Phi (MPSS/SCIF)](building_running_scif)
