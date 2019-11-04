@@ -8,7 +8,6 @@ This document was written with code state from 2019-10-30, and tested with VEOS 
 
 ```terminal
 git clone https://github.com/noma/ham
-
 cd ham
 ```
 
@@ -16,9 +15,23 @@ cd ham
 
 Assumption: you are on a terminal inside the folder of the just cloned HAM repository.
 
+Make sure the NEC compiler is in `PATH`:
+```
+which nc++
+```
+- Good: `/opt/nec/ve/bin/nc++`
+- Bad: `/usr/bin/which: no nc++ in ...`
+
+If not found. try, e.g. (or adapt the environment manually):
+```terminal
+source /opt/nec/ve/mpi/2.0.0/bin64/necmpivars.sh
+```
+
 We need to create **two builds**:
 - one for the Vector Host (VH), i.e. our CPU, using the system's C++ compiler (e.g. GCC)
 - one for the Vector Engine (VE), i.e. the accelerator card, using the NEC C++ compiler
+
+Applications consist the VH executable and a VE library, both generated from the same source, containing the same code. The VE library can be either statically (recommended) or dynamically linked. The provided CMake files use static building. See the "Details" section below for further information.
 
 **Vector Host:**
 ```terminal
@@ -37,7 +50,8 @@ CC=/opt/nec/ve/bin/ncc CXX=/opt/nec/ve/bin/nc++ cmake -DCMAKE_CXX_COMPILE_FEATUR
 make -j
 cd ..
 ```
-NOTE: the CMake support of the NEC compiler, which pretends to be a GCC, but then does not behave like one in CMake's compiler tests requires that cumbersome command line to work. Alternatively, there is an initial [CMake toolchain-file](https://github.com/SX-Aurora/CMake-toolchain-file) available, but the line above is currently sufficient.
+
+Note: The CMake support of the NEC compiler, which pretends to be a GCC, but then does not behave like one in CMake's compiler tests requires that cumbersome command line to work. Alternatively, there is an initial [CMake toolchain-file](https://github.com/SX-Aurora/CMake-toolchain-file) available, but the line above is currently sufficient.
 
 ## Running
 
@@ -47,7 +61,15 @@ To run the inner-product example start the host executable as follows, passing t
 ./build.vh/inner_product_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_inner_product_vedma
 ```
 
-## Debugging
+## Details
+
+Since we are using [NEC VEO](https://github.com/SX-Aurora/veoffload), HAM-Offload applications are built and run like VEO applications. 
+
+See this [README](https://github.com/SX-Aurora/veoffload/blob/multithreaded_vh/examples/README) for examples on how to manually build VEO applications on the command line. This basically is what the provided CMake files do for the applications of the repository. The library targets are built as libraries.
+
+The VE-part of the application can be built as a static or dynamic library. The latter has some caveats, while static building requires using the `mk_veorun_static` tool to generate the VE binary from the compiler-generated static library. The provided CMake files perform a static build and call the `mk_veorun_static` as needed. The HAM-Offload libraries are built with `HAM_COMM_VEO_STATIC`. This switches between the two corresponding initialisation paths of VEO, i.e. `veo_proc_create_static(...)` vs. `veo_proc_create(...)`.
+
+### Debugging
 
 The underlying NEC VEO and VEOS use log4c, which can be enabled by putting a `.log4crc` into the home directory. See the [VEO documentation](https://veos-sxarr-nec.github.io/veoffload/md_GettingStarted.html) for more details.
 
