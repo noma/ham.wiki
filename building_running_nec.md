@@ -13,25 +13,13 @@ cd ham
 
 ## Building
 
-Assumption: you are on a terminal inside the folder of the just cloned HAM repository.
-
-Make sure the NEC compiler is in `PATH`:
-```
-which nc++
-```
-- Good: `/opt/nec/ve/bin/nc++`
-- Bad: `/usr/bin/which: no nc++ in ...`
-
-If not found. try, e.g. (or adapt the environment manually):
-```terminal
-source /opt/nec/ve/mpi/2.0.0/bin64/necmpivars.sh
-```
-
 We need to create **two builds**:
 - one for the Vector Host (VH), i.e. our CPU, using the system's C++ compiler (e.g. GCC)
 - one for the Vector Engine (VE), i.e. the accelerator card, using the NEC C++ compiler
 
 Applications consist the VH executable and a VE library, both generated from the same source, containing the same code. The VE library can be either statically (recommended) or dynamically linked. The provided CMake files use static building. See the "Details" section below for further information.
+
+Assumption: you are on a terminal inside the folder of the just cloned HAM repository.
 
 **Vector Host:**
 ```terminal
