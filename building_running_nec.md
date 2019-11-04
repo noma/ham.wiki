@@ -49,6 +49,13 @@ To run the inner-product example start the host executable as follows, passing t
 ./build.vh/inner_product_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_inner_product_vedma
 ```
 
+| argument                  | Description |
+|---------------------------|-------------|
+| --ham-cpu-affinity <core> | Pin the host process to a specific core (reduces latencies, especially the correct socket with respect to the PCIe topology between CPUs and VE cards matters here). |
+| --ham-process-count <num> | Start 2 processes (1 VH + 1 VE process). (**NOTE: For now, the underlying VEO only supports using a single VE**). |
+| --ham-veo-ve-nodes        | Comma separated list of VE nodes to use as targets with `--ham-process-count` - 1 entries. **See note above.** |
+| --ham-veo-ve-lib          | The VE binary. |
+
 ## Details
 
 Since we are using [NEC VEO](https://github.com/SX-Aurora/veoffload), HAM-Offload applications are built and run like VEO applications. 
