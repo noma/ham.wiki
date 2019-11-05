@@ -6,5 +6,23 @@ It is also the backend of choice for local testing and development. Just install
 
 ## Building
 
+
+
 ## Running
 
+Simply use `mpirun` as for any other MPI job. Rank 0 will be the process that is your host, all other processes perform offloaded tasks. The node-ids inside the HAM-Offload API directly map to the MPI ranks. 
+
+Here some are generic examples. `mic0` would be a typical hostname for an Intel Xeon Phi (KNC) accelerator card. Different binaries occur in scenarios where nodes of an MPI job feature different CPU architectures, e.g. different phases of a supercomputer installation, or a system with Intel Xeon and Xeon Phi (KNL) nodes.
+
+```terminal
+# start two processes
+$ mpirun -n 2 <application_binary>
+# this is the syntax for starting jobs with different binaries
+$ mpirun -host localhost -n 1 <application_binary> : -host mic0 -n 1 <application_binary_mic>
+# alternatively the process mapping could be specified in a hostfile
+```
+
+The [inner_product](ham/src/inner_product.cpp) example can be run using one host and one Xeon Phi process like this (assuming a second CMake build for the MIC architecture using the MPI backend exists in `build.mic`):
+```terminal
+$ mpirun -n 1 -host build.host/inner_product_mpi : -n 1 -host mic0 build.mic/inner_product_mpi
+```
