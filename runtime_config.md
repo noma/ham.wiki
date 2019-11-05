@@ -10,13 +10,13 @@ Runtime options can be either passed via command line arguments or an environmen
 | **Generic:** | |
 | | |
 | | |
-| **MPI Backend** | |
+| **MPI Backend:** | |
 | | |
-| **NEC Backend** | |
+| **NEC Backend:** | |
 | | |
 | | |
 | | |
-| **SCIF Backend** | |
+| **SCIF Backend:** | |
 | | |
 | | |
 | | |
