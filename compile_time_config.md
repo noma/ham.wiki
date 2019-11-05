@@ -12,8 +12,8 @@
 | **MPI Backend:**      | |
 | `HAM_COMM_MPI`        | Enables the MPI communication backend. |
 | **NEC VE Backend:**   | |
-| `HAM_COMM_VEO_STATIC` | Setup NEC VE backend, for use with statically linked VE binary (otherwise a dynamic library is assumed), passed via `--ham-veo-ve-lib` argument. |
 | `HAM_COMM_VEO`        | Enable the NEC VE communication backend (based on NEC VEO). |
+| `HAM_COMM_VEO_STATIC` | Setup NEC VE backend, for use with statically linked VE binary (otherwise a dynamic library is assumed), passed via `--ham-veo-ve-lib` argument. |
 | `HAM_COMM_VE`         | Defined if the code is compiled for the NEC SX-Aurora TSUBASA Vector Engine (VE), i.e. the accelerator device. |
 | `HAM_COMM_VH`         | Defined if the code is compiled for the NEC Vector Host (VH), i.e. the CPU. |
 | **SCIF Backend:**     | |
