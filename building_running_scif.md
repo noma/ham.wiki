@@ -46,7 +46,7 @@ $ ssh mic0 `pwd`<application_binary_mic> --ham-process-count 2 --ham-address 0 -
 $ <application_binary> --ham-process-count 2 --ham-address 0 --ham-host-node 1
 ```
 
-The [inner_product](src/inner_product.cpp) example can be started like this. The `env LD_LIBRARY_PATH=$MIC_LD_LIBRARY_PATH` may or may not be necessary depending on your configuration.
+The [inner_product](ham/src/inner_product.cpp) example can be started like this. The `env LD_LIBRARY_PATH=$MIC_LD_LIBRARY_PATH` may or may not be necessary depending on your configuration.
 ```
 $ bin/intel-linux/release/inlining-on/threading-multi/inner_product_scif --ham-process-count 2 --ham-address 0 &
 $ ssh mic0 env LD_LIBRARY_PATH=$MIC_LD_LIBRARY_PATH `pwd`/bin/intel-linux/release_mic/inlining-on/threading-multi/inner_product_scif --ham-process-count 2 --ham-address 1
