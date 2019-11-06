@@ -12,7 +12,7 @@ There is a separate guide for every communication backend:
 - [Intel Xeon Phi (MPSS/SCIF)](building_running_scif)
 
 
-For each back-end, there are two libraries. The one with the `_explicit` suffix is intended for library authors, who need to explicitly initialise and finalise HAM-Offload.
+For each back-end, there are two libraries. The ones with the `_explicit` suffix are intended for developers who need to explicitly initialise and finalise HAM-Offload, e.g. library authors.
 
 | Backend         | Static Libraries | Dynamic Libraries |
 |-----------------|----------------|-----------------|
