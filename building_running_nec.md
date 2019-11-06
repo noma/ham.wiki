@@ -56,6 +56,8 @@ To run the inner-product example start the host executable as follows, passing t
 | --ham-veo-ve-nodes        | Comma separated list (no spaces) of VE nodes to use as targets with `--ham-process-count` - 1 entries. **See note above.** |
 | --ham-veo-ve-lib          | The VE binary. |
 
+See also [Runtime Configuration](runtime_config).
+
 ## Details
 
 Since we are using [NEC VEO](https://github.com/SX-Aurora/veoffload), HAM-Offload applications are built and run like VEO applications. 
