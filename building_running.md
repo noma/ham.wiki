@@ -22,8 +22,8 @@ For each back-end, there are two libraries. The one with the `_explicit` suffix 
 | SCIF     | `ham_offload_scif.a`, `ham_offload_scif_explicit.a` | `libham_offload_scif.so`, `libham_offload_scif_explicit.so` |
 
 See also:
-- [Compile-Time Configuration](compile_time_config).
-- [Runtime Configuration](runtime_config).
+- [Compile-Time Configuration](compile_time_config)
+- [Runtime Configuration](runtime_config)
 
 ## General Information
 
