@@ -11,7 +11,19 @@ There is a separate guide for every communication backend:
 - [NEC SX-Aurora TSUBASA (Vector Engine)](building_running_nec)
 - [Intel Xeon Phi (MPSS/SCIF)](building_running_scif)
 
-See also [Compile-Time Configuration](compile_time_config).
+
+For each back-end, there are two libraries. The one with the `_explicit` suffix is intended for library authors, who need to explicitly initialise and finalise HAM-Offload.
+
+| Backend         | Static Libraries | Dynamic Libraries |
+|-----------------|----------------|-----------------|
+| MPI             | `ham_offload_mpi.a`, `ham_offload_mpi_explicit.a` | `libham_offload_mpi.so`, `libham_offload_mpi_explicit.so` |
+| NEC VEO         | `ham_offload_veo.a`, `ham_offload_veo_explicit.a` | `libham_offload_veo.so`, `libham_offload_veo_explicit.so` |
+| NEC VEO + VEDMA | `ham_offload_vedma.a`, `ham_offload_vedma_explicit.a` | `libham_offload_vedma.so`, `libham_offload_vedma_explicit.so` |
+| SCIF     | `ham_offload_scif.a`, `ham_offload_scif_explicit.a` | `libham_offload_scif.so`, `libham_offload_scif_explicit.so` |
+
+See also:
+- [Compile-Time Configuration](compile_time_config).
+- [Runtime Configuration](runtime_config).
 
 ## General Information
 
