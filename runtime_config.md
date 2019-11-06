@@ -1,12 +1,18 @@
 # Runtime Configuration
 
-Runtime options can be either passed via the command line arguments or an environment variable called `HAM_OPTIONS`. A second environment variable named `HAM_OPTIONS_NO_SPACES`, whose value will be ignored, can be set to trigger splitting arguments by `'_'` (underscore) instead of `' '` (space) character. This was introduced to work around the simple command line parsing of `micloadnativex` (a tool to start programs on the Intel Xeon Phi accelerator) which could not handle spaces or quotes in values.
+Runtime options can be either passed via command line arguments or an environment variable called `HAM_OPTIONS`. A second environment variable named `HAM_OPTIONS_NO_SPACES`, whose value will be ignored, can be set to trigger splitting arguments by underscore `'_'` instead of space `' '` characters. This was introduced to work around the primitive command line parsing of `micloadnativex` (a tool to start programs on the Intel Xeon Phi accelerator) which could not handle spaces or quotes in values.
 
 ```terminal
 # a) prepend the environment variable
 HAM_OPTIONS="--ham-process-count 2 --ham-address 0" <application_binary> 
+
 # b) export it, then execute the program
 export HAM_OPTIONS="--ham-process-count 2 --ham-address 0"
+<application_binary> 
+
+# c) like (b) but with spaces replaced by underscores
+export HAM_OPTIONS="--ham-process-count_2_--ham-address_0"
+export HAM_OPTIONS_NO_SPACES=1
 <application_binary> 
 ```
 
