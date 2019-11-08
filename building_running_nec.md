@@ -2,7 +2,7 @@
 
 HAM-Offload has initial support for the NEC SX-Aurora TSUBASA platform since `v0.3`. 
 
-This document was written with code state from 2019-10-30, and tested with VEOS 2.1.3 and NEC C++ Compiler version 2.3.1.
+The steps in this document were tested with VEOS 2.1.3 and NEC C++ Compiler version 2.3.1.
 
 ## Download
 
@@ -17,7 +17,7 @@ We need to create **two builds**:
 - one for the Vector Host (VH), i.e. our CPU, using the system's C++ compiler (e.g. GCC)
 - one for the Vector Engine (VE), i.e. the accelerator card, using the NEC C++ compiler
 
-Applications consist the VH executable and a VE library, both generated from the same source, containing the same code. The VE library can be either statically (recommended) or dynamically linked. The provided CMake files use static building. See the "Details" section below for further information.
+Applications consist of the VH executable and a VE library, both generated from the same source, containing the same code. The VE library can be either statically (recommended) or dynamically linked. The provided CMake files use static linking. See the "Details" section below for further information.
 
 Assumption: you are on a terminal inside the folder of the just cloned HAM repository.
 
@@ -39,14 +39,29 @@ make -j
 cd ..
 ```
 
-Note: The CMake support of the NEC compiler, which pretends to be a GCC, but then does not behave like one in CMake's compiler tests requires that cumbersome command line to work. Alternatively, there is an initial [CMake toolchain-file](https://github.com/SX-Aurora/CMake-toolchain-file) available, but the line above is currently sufficient.
+HAM-Offload provides two communication backends for the NEC SX-Aurora TSUBASA:
+- VEO-only (slower reference, uses only VEO calls)
+- VEO + VEDMA (fast, uses Vector Engine user DMA and special load/store instructions for host memory access)
+
+Binary naming scheme:
+```
+<application/library>_<veo|vedma>_<ve|vh>
+
+build.vh/inner_product_veo_vh
+build.vh/inner_product_vedma_vh
+build.ve/inner_product_veo_ve
+build.ve/inner_product_vedma_ve
+...
+```
+
+Note: The CMake support of the NEC compiler, which pretends to be a GCC but then does not behave like one in CMake's compiler tests, requires that cumbersome command line above. Alternatively, there is an initial [CMake toolchain-file](https://github.com/SX-Aurora/CMake-toolchain-file) available. However, the line above currently is the easiest way.
 
 ## Running
 
-To run the inner-product example start the host executable as follows, passing the library image for the VE process as command line argument:
+To run the inner-product example, start the host executable as follows, passing the library image for the VE process as a command line argument:
 
 ```terminal
-./build.vh/inner_product_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_inner_product_vedma
+./build.vh/inner_product_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_inner_product_vedma_ve
 ```
 
 Option                | Description
@@ -68,7 +83,7 @@ The VE-part of the application can be built as a static or dynamic library. The 
 
 ### Debugging
 
-The underlying NEC VEO and VEOS use log4c, which can be enabled by putting a `.log4crc` into the home directory. See the [VEO documentation](https://veos-sxarr-nec.github.io/veoffload/md_GettingStarted.html) for more details.
+The underlying NEC VEO and VEOS use log4c, which can be enabled by putting a `.log4crc` with the content below into the home directory. See the [VEO documentation](https://veos-sxarr-nec.github.io/veoffload/md_GettingStarted.html) for more details.
 
 ```xml
 <?xml version="1.0" encoding="ISO-8859-1"?>
