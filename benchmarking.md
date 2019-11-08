@@ -27,9 +27,9 @@ Supported options:
 ./build.vh/benchmark_ham_offload_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_benchmark_ham_offload_vedma_ve --warmup-runs 100 -r 100000 -c
 ```
 
------
+----------
 
-## v0.2 and older
+## HAM-Offload v0.2 and older
 
 There are benchmarks for HAM-Offload and Intel LEO. The ones for LEO are not built by default, but need to be built via:
 ```
