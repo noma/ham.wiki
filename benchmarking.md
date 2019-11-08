@@ -1,5 +1,36 @@
 # Benchmarking
 
+Performance metrics can be measured using [benchmark_ham_offload.cpp](https://github.com/noma/ham/blob/master/ham/src/benchmark_ham_offload.cpp).
+
+```terminal
+Supported options:
+  -h [ --help ]                Shows this message
+  -f [ --filename ] arg        filename(-prefix) for results
+  -r [ --runs ] arg (=1000)    number of identical inner runs for which the 
+                               average time will be computed
+  --warmup-runs arg (=1)       number of number of additional warmup runs 
+                               before times are measured
+  -s [ --size ] arg (=1048576) size of transferred data in byte (multiple of 4)
+  -a [ --allocate ]            benchmark memory allocation/deallocation on 
+                               target
+  -i [ --copy-in ]             benchmark data copy to target
+  -o [ --copy-out ]            benchmark data copy from target
+  -c [ --call ]                benchmark function call on target
+  -m [ --call-mul ]            benchmark function call (multiplication) on 
+                               target
+  -y [ --async ]               perform benchmark function calls asynchronously
+```
+
+**NEC SX-Aurora TSUBASA:**
+```terminal
+# measure offload cost: -c
+./build.vh/benchmark_ham_offload_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_benchmark_ham_offload_vedma_ve --warmup-runs 100 -r 100000 -c
+```
+
+-----
+
+## v0.2 and older
+
 There are benchmarks for HAM-Offload and Intel LEO. The ones for LEO are not built by default, but need to be built via:
 ```
 $ b2 toolset=intel variant=release -j8 benchmark_intel_leo 
@@ -61,4 +92,3 @@ Supported options:
                                target
   -y [ --async ]               perform benchmark function calls asynchronously
 ```
-
