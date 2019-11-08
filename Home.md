@@ -1,6 +1,6 @@
 # HAM Wiki Home
 
-Check out the [README](https://github.com/noma/ham/blob/master/README.md) first.
+Start with the [README](https://github.com/noma/ham/blob/master/README.md) for an introduction.
 
 ## Documentation
 
