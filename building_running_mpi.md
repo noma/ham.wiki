@@ -15,7 +15,7 @@ cmake ../ham
 make -j
 ```
 
-If more than one architecture is targeted within a heterogeneous MPI job, create multiple builds using different compilers or flags as needed.
+If more than one architecture is targeted within a heterogeneous MPI job, create multiple builds using different compilers or flags as needed, see [Using CMake](https://github.com/noma/ham/wiki/building_running#using-cmake).
 
 ## Running
 
