@@ -73,6 +73,7 @@ Option                | Description
 
 See also [Runtime Configuration](runtime_config).
 
+Further examples:
 ```terminal
 # inner_product VEO-only
 ./build.vh/inner_product_veo_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_inner_product_veo_ve
@@ -89,19 +90,19 @@ See also [Runtime Configuration](runtime_config).
 # ham_offload_test_explicit VEO + VEDMA
 ./build.vh/ham_offload_test_explicit_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_ham_offload_test_explicit_vedma_ve
 
-# test_argument_transfer_veo_vh
+# test_argument_transfer VEO-only
 ./build.vh/test_argument_transfer_veo_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_test_argument_transfer_veo_ve
-# test_argument_transfer_vedma_vh
+# test_argument_transfer VEO + VEDMA
 ./build.vh/test_argument_transfer_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_test_argument_transfer_vedma_ve
 
-# test_data_transfer_veo_vh
+# test_data_transfer VEO-only
 ./build.vh/test_data_transfer_veo_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_test_data_transfer_veo_ve
-# test_data_transfer_vedma_vh
+# test_data_transfer VEO + VEDMA
 ./build.vh/test_data_transfer_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_test_data_transfer_vedma_ve
 
-# test_multiple_targets_veo_vh
+# test_multiple_targets VEO-only
 ./build.vh/test_multiple_targets_veo_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_test_multiple_targets_veo_ve
-# test_multiple_targets_vedma_vh
+# test_multiple_targets VEO + VEDMA
 ./build.vh/test_multiple_targets_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_test_multiple_targets_vedma_ve
 ```
 
