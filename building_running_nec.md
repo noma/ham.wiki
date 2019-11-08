@@ -58,8 +58,13 @@ Note: The CMake support of the NEC compiler, which pretends to be a GCC but then
 
 ## Running
 
-To run the inner-product example, start the host executable as follows, passing the library image for the VE process as a command line argument:
+In general, the application is started on the host with the corresponding executable, while the VE library is passed as a command line argument. Data transfer bandwidths can benefit from using `hugectl` to allocate huge memory pages for the heap and shared memory regions.
 
+```terminal
+[hugectl --heap --shm] <host_binary> --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib <ve_binary>
+```
+
+Running the inner-product example, could look like this:
 ```terminal
 ./build.vh/inner_product_vedma_vh --ham-cpu-affinity 0 --ham-process-count 2 --ham-veo-ve-nodes 0 --ham-veo-ve-lib ./build.ve/veorun_inner_product_vedma_ve
 ```
