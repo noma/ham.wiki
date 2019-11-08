@@ -15,12 +15,7 @@ cmake ../ham
 make -j
 ```
 
-If more than one architecture is targeted within a heterogeneous MPI job, create multiple builds using different compilers or flags as needed, e.g. by calling CMake like this.
-```terminal
-# g++ build for Intel Skylake architecture with AVX-512 instructions
-CXX=`which g++` CC=`which gcc` cmake -D CMAKE_CXX_FLAGS="-marchskylake-avx512" ../ham
-```
-Replace compiler binaries and flags as needed.
+If more than one architecture is targeted within a heterogeneous MPI job, create multiple builds using different compilers or flags as needed.
 
 ## Running
 
