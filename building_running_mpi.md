@@ -19,16 +19,16 @@ If more than one architecture is targeted within a heterogeneous MPI job, create
 
 ## Running
 
-Simply use `mpirun` as for any other MPI job. Rank 0 will be the process that is your host, all other processes perform offloaded tasks. The node-ids inside the HAM-Offload API directly map to the MPI ranks. 
+Simply use `mpirun` as for any other MPI job. Rank 0 will be the process that is your host, all other processes perform offloaded tasks. The HAM-Offload node-IDs are directly mapped to the MPI ranks. 
 
-Here some are generic examples. `mic0` would be a typical hostname for an Intel Xeon Phi (KNC) accelerator card. Different binaries occur in scenarios where nodes of an MPI job feature different CPU architectures, e.g. different phases of a supercomputer installation, or a system with Intel Xeon and Xeon Phi (KNL) nodes.
+Here some are generic examples, where `mic0` would be a typical hostname for an Intel Xeon Phi (KNC) accelerator card. Different binaries occur in scenarios where nodes of an MPI job feature different CPU architectures, e.g. different phases of a supercomputer installation, or a system with Intel Xeon and Xeon Phi (KNL) nodes.
 
 ```terminal
 # start two processes
 mpirun -n 2 <application_binary>
 
 # this is the syntax for starting jobs with different binaries
-mpirun -host localhost -n 1 <application_binary> : -host mic0 -n 1 <application_binary_mic>
+mpirun -host localhost -n 1 <application_binary_host> : -host mic0 -n 1 <application_binary_mic>
 ```
 Alternatively, the process mapping could be specified in a hostfile.
 
